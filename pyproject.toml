@@ -17,3 +17,29 @@ ptissunspot = "ptissunspot.cli:main"
 [build-system]
 requires = ["uv_build>=0.11.32,<0.12.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pyright[nodejs]>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.5",
+]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "N", "B", "UP", "SIM", "C4", "RET",
+    "PTH", "PT", "RUF",
+    "T20",
+]
+
+[tool.pyright]
+include = ["src", "tests"]
+typeCheckingMode = "strict"
+pythonVersion = "3.12"
+
+[tool.pytest]
+testpaths = ["tests"]
+strict = true
+# A deprecation warning from a dependency fails the run instead of
+# scrolling past.
+filterwarnings = ["error"]
