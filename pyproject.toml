@@ -1,0 +1,19 @@
+[project]
+name = "ptissunspot"
+version = "0.1.0"
+description = "Find and measure sunspots in SDO/HMI continuum images."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "PTisDEV" }]
+# numpy 2.5 and sunpy 8, which the measurement code and its tests use,
+# both require 3.12.
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+ptissunspot = "ptissunspot.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
