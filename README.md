@@ -31,7 +31,7 @@ $ ptissunspot spots --date 2026-12-10
 
 `--json` prints the same groups with unrounded numbers. Positions use NOAA's notation, so S03W19 is 3 degrees south and 19 degrees west of the centre of the disk. Carrington longitude rotates with the Sun and stays nearly fixed for a group from one day to the next. Extent is degrees of longitude.
 
-`ptissunspot view` draws the whole disk with the groups numbered, and `view --group 1` draws the close-up above. Piped output, `--ascii` and `NO_COLOR` give plain characters.
+`ptissunspot view` draws the whole disk with the groups numbered, and `view --date 2014-10-24T12:00 --group 1` draws the close-up above. Piped output, `--ascii` and `NO_COLOR` give plain characters.
 
 Each image is a 15 MB download, kept in `~/.cache/ptissunspot` (`%LOCALAPPDATA%\ptissunspot` on Windows) or wherever `--cache-dir` says. Nothing deletes them for you.
 
@@ -51,7 +51,7 @@ median position difference 1.3 deg
 median area ratio, ours / NOAA 1.28
 ```
 
-This covers the 24 days that were in both archives on 24 December 2026, scoring everything within 70 degrees of the central meridian. NOAA's list only reaches back 30 days, so the copy used here is saved in the repository. The six regions it missed were all listed at 10 msh, the smallest size NOAA reported in this period.
+This covers the 24 days that were in both archives on 24 December 2026, scoring everything within 70 degrees of the central meridian. NOAA's list only reaches back 30 days, so the copy used here is saved in the repository, and the command runs from a clone. The six regions it missed were all listed at 10 msh, the smallest size NOAA reported in this period.
 
 The thresholds come from published HMI work and were not adjusted to agree with NOAA. The areas come out larger. NOAA's are known to run small: Hathaway's review of [the solar cycle](https://doi.org/10.1007/lrsp-2015-4) multiplies them by 1.49 to line them up with the older Greenwich record.
 
@@ -68,9 +68,9 @@ Howard, Gilman & Gilman 1984  A = 14.52           B = -2.84
 Jha et al. 2021               A = 14.38           B = -2.72
 ```
 
-Rates are in degrees per day against the stars. The slowdown with latitude agrees with both published laws within the error. The equator comes out faster than both, by about three standard errors against Jha et al.. The 74 groups followed for six days or less give 14.82 and the 68 followed for longer give 14.48, so short-lived groups account for most of it here. The errors describe scatter between groups and can't show a bias like that.
+Rates are in degrees per day against the stars. The slowdown with latitude agrees with both published laws within the error. The equator comes out faster than both, and is about three standard errors above Jha et al. The 74 groups followed for six days or less give 14.82 and the 68 followed for longer give 14.48, so short-lived groups account for most of it here. The errors describe scatter between groups and can't show a bias like that.
 
-A second run, 22 June to 18 December 2026, gives A = 14.64 +/- 0.08 and B = -3.66 +/- 1.56 from 75 groups. By then the spots were all within 20 degrees of the equator, which leaves B poorly pinned down, and long and short tracks gave the same A. Each run downloads about 2.7 GB.
+A second run, 22 June to 18 December 2026, gives A = 14.64 +/- 0.08 and B = -3.66 +/- 1.56 from 75 groups. By then the spots were all within 20 degrees of the equator, which leaves B poorly pinned down, and short tracks didn't run faster than long ones. Each run downloads about 2.7 GB.
 
 ## How it works
 
