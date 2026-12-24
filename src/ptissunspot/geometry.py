@@ -47,7 +47,7 @@ class DiskGeometry:
         self, x: ArrayLike, y: ArrayLike
     ) -> tuple[Floats, Floats]:
         """Latitude and longitude in degrees, NaN off the disk."""
-        west, north = self._tangent_plane(x, y)
+        west, north = self.pixel_to_sky(x, y)
         to_surface = self._distance_to_surface(west**2 + north**2)
         towards = self.observer_distance - to_surface
         west = to_surface * west
@@ -71,32 +71,10 @@ class DiskGeometry:
         b0 = np.radians(self.crlt_obs_deg)
         towards = meridian * np.cos(b0) + axis * np.sin(b0)
         north = axis * np.cos(b0) - meridian * np.sin(b0)
-
         to_point = self.observer_distance - towards
-        scale = self.cdelt_arcsec / ARCSEC_PER_RADIAN
-        across = west / to_point / scale
-        up = north / to_point / scale
-        rotation = np.radians(self.crota2_deg)
-        column = across * np.cos(rotation) + up * np.sin(rotation)
-        row = up * np.cos(rotation) - across * np.sin(rotation)
-        return column + self.crpix1 - 1, row + self.crpix2 - 1
+        return self.sky_to_pixel(west / to_point, north / to_point)
 
-    def cos_heliocentric_angle(self, x: ArrayLike, y: ArrayLike) -> Floats:
-        """mu: 1 at disk centre, 0 at the limb, NaN off the disk."""
-        west, north = self._tangent_plane(x, y)
-        tan2 = west**2 + north**2
-        # Law of cosines in the triangle observer, surface point, Sun centre.
-        line_of_sight = self._distance_to_surface(tan2) * np.sqrt(1 + tan2)
-        return (self.observer_distance**2 - 1 - line_of_sight**2) / (2 * line_of_sight)
-
-    def pixel_area_msh(self, x: ArrayLike, y: ArrayLike) -> Floats:
-        """Area of the Sun a pixel covers, in millionths of a hemisphere."""
-        west, north = self._tangent_plane(x, y)
-        to_surface = self._distance_to_surface(west**2 + north**2)
-        facing_area = (to_surface * self.cdelt_arcsec / ARCSEC_PER_RADIAN) ** 2
-        return facing_area / self.cos_heliocentric_angle(x, y) / (2 * np.pi) * 1e6
-
-    def _tangent_plane(self, x: ArrayLike, y: ArrayLike) -> tuple[Floats, Floats]:
+    def pixel_to_sky(self, x: ArrayLike, y: ArrayLike) -> tuple[Floats, Floats]:
         """Tangents of the angles west and north of the Sun's centre."""
         scale = self.cdelt_arcsec / ARCSEC_PER_RADIAN
         column = (np.asarray(x, dtype=np.float64) - (self.crpix1 - 1)) * scale
@@ -106,6 +84,28 @@ class DiskGeometry:
             column * np.cos(rotation) - row * np.sin(rotation),
             column * np.sin(rotation) + row * np.cos(rotation),
         )
+
+    def sky_to_pixel(self, west: Floats, north: Floats) -> tuple[Floats, Floats]:
+        scale = self.cdelt_arcsec / ARCSEC_PER_RADIAN
+        rotation = np.radians(self.crota2_deg)
+        column = west * np.cos(rotation) + north * np.sin(rotation)
+        row = north * np.cos(rotation) - west * np.sin(rotation)
+        return column / scale + self.crpix1 - 1, row / scale + self.crpix2 - 1
+
+    def cos_heliocentric_angle(self, x: ArrayLike, y: ArrayLike) -> Floats:
+        """mu: 1 at disk centre, 0 at the limb, NaN off the disk."""
+        west, north = self.pixel_to_sky(x, y)
+        tan2 = west**2 + north**2
+        # Law of cosines in the triangle observer, surface point, Sun centre.
+        line_of_sight = self._distance_to_surface(tan2) * np.sqrt(1 + tan2)
+        return (self.observer_distance**2 - 1 - line_of_sight**2) / (2 * line_of_sight)
+
+    def pixel_area_msh(self, x: ArrayLike, y: ArrayLike) -> Floats:
+        """Area of the Sun a pixel covers, in millionths of a hemisphere."""
+        west, north = self.pixel_to_sky(x, y)
+        to_surface = self._distance_to_surface(west**2 + north**2)
+        facing_area = (to_surface * self.cdelt_arcsec / ARCSEC_PER_RADIAN) ** 2
+        return facing_area / self.cos_heliocentric_angle(x, y) / (2 * np.pi) * 1e6
 
     def _distance_to_surface(self, tan2: Floats) -> Floats:
         """Distance along X at which the line of sight meets the sphere."""
