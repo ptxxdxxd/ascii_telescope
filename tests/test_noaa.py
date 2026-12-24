@@ -31,7 +31,7 @@ def test_regions_past_the_limb_are_left_out() -> None:
     assert numbers == {4588, 4592, 4593}
 
 
-def test_unreadable_location_names_the_region() -> None:
+def test_unreadable_location_is_reported_with_its_entry() -> None:
     row = {
         "observed_date": "2026-12-10",
         "region": 4587,
@@ -39,8 +39,13 @@ def test_unreadable_location_names_the_region() -> None:
         "area": 300,
         "number_spots": 9,
     }
-    with pytest.raises(NoaaError, match="region 4587: unreadable location 'X03W32'"):
+    with pytest.raises(NoaaError, match=r"unexpected entry .*X03W32"):
         parse_regions(json.dumps([row]).encode())
+
+
+def test_row_without_an_expected_field_is_reported() -> None:
+    with pytest.raises(NoaaError, match="unexpected entry in the region list"):
+        parse_regions(b'[{"region": 4587, "location": "S03W32"}]')
 
 
 def test_reply_that_is_not_json_is_reported() -> None:

@@ -37,6 +37,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     except (PtissunspotError, OSError) as error:
         print(f"ptissunspot: {error}", file=sys.stderr)
         return 1
+    except KeyboardInterrupt:
+        # The shell's convention for a process ended by Ctrl+C.
+        return 130
     return 0
 
 
@@ -176,7 +179,16 @@ def _run_validate(args: argparse.Namespace) -> None:
 
 
 def _run_rotation(args: argparse.Namespace) -> None:
-    tracks = track_groups(list(measure_days(args.first, args.last, args.cache_dir)))
+    total = (args.last - args.first).days + 1
+    frames: list[tuple[datetime, list[SunspotGroup]]] = []
+    for frame in measure_days(args.first, args.last, args.cache_dir):
+        frames.append(frame)
+        # Months of images take minutes, with nothing to print until the end.
+        if sys.stderr.isatty():
+            print(f"\r{len(frames)} of {total} images", end="", file=sys.stderr)
+    if sys.stderr.isatty():
+        print(file=sys.stderr)
+    tracks = track_groups(frames)
     law = fit_rotation(tracks)
     print("latitude  days  deg/day")
     for track in sorted(tracks, key=lambda track: track.latitude, reverse=True):

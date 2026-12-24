@@ -120,6 +120,17 @@ def test_missing_image_is_one_line_on_stderr(
     assert captured.err.count("\n") == 1
 
 
+def test_interrupt_exits_without_a_traceback(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    def interrupted() -> ContinuumRecord:
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(cli, "latest_record", interrupted)
+    assert main(["spots"]) == 130
+    assert capsys.readouterr().err == ""
+
+
 def test_view_is_plain_text_when_piped(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["view"]) == 0
     assert "\x1b" not in capsys.readouterr().out
