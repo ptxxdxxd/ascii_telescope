@@ -10,8 +10,8 @@ from ptissunspot.errors import PtissunspotError
 from ptissunspot.geometry import DiskGeometry, Floats
 
 # Fractions of the quiet Sun's brightness at the same distance from the limb.
-# The outer edge is the HMI value of Yeo et al. (2014), A&A 561, A22; the
-# umbra is the HMI example in Norton et al. (2017), ApJ 842, 3.
+# Outer edge: Yeo et al. (2014), doi:10.1051/0004-6361/201322502, section 3.2.1.
+# Umbra: the HMI example in Norton et al. (2017), doi:10.3847/1538-4357/aa7052.
 PENUMBRA_BELOW = 0.88
 UMBRA_BELOW = 0.56
 
@@ -19,7 +19,8 @@ UMBRA_BELOW = 0.56
 # more than 4 pixels' worth of Sun and granulation contrast swamps small spots.
 MIN_MU = 0.25
 
-# Anything smaller is a dark lane between granules more often than a spot.
+# Lowering this to 1 finds 3 more of the 68 NOAA regions in the README's
+# validation run, and 12 more groups that NOAA doesn't list.
 MIN_SPOT_AREA_MSH = 3.0
 
 # Spots this close on the Sun belong to one group. Bipolar groups stretch

@@ -14,8 +14,8 @@ from ptissunspot.errors import PtissunspotError
 # correction needed for the Earth's motion.
 CARRINGTON_DEG_PER_DAY = 360 / 25.38
 
-# Same limit as Jha et al. (2021), Solar Physics 296, 25: beyond it, small
-# errors on the image become large errors in longitude.
+# The limit used by Jha et al. (2021), doi:10.1007/s11207-021-01767-8. Beyond
+# it, small errors on the image become large errors in longitude.
 MAX_LONGITUDE_DEG = 70.0
 
 # Rates between the equator and 40 degrees differ from the Carrington rate by
@@ -24,7 +24,8 @@ MATCH_LATITUDE_DEG = 3.0
 MATCH_LONGITUDE_DEG = 4.0
 MAX_GAP_DAYS = 3.0
 
-# A shorter track measures the group's growth more than the Sun's rotation.
+# Young groups spread out for a few days, which moves their centre and makes
+# short tracks unreliable.
 MIN_TRACK_DAYS = 3.0
 
 
