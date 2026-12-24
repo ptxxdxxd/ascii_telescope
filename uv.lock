@@ -873,12 +873,12 @@ name = "ptissunspot"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "astropy" },
     { name = "numpy" },
 ]
 
 [package.dev-dependencies]
 dev = [
-    { name = "astropy" },
     { name = "pyright", extra = ["nodejs"] },
     { name = "pytest" },
     { name = "ruff" },
@@ -886,11 +886,13 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "numpy", specifier = ">=2.5.5" }]
+requires-dist = [
+    { name = "astropy", specifier = ">=8.0.3" },
+    { name = "numpy", specifier = ">=2.5.5" },
+]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "astropy", specifier = ">=8.0.3" },
     { name = "pyright", extras = ["nodejs"], specifier = ">=1.1.414" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "ruff", specifier = ">=0.17.8" },
