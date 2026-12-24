@@ -73,6 +73,13 @@ def test_maintenance_page_instead_of_json_is_reported(
         closest_record(datetime(2026, 12, 11))
 
 
+def test_missing_pointing_keyword_is_reported(monkeypatch: pytest.MonkeyPatch) -> None:
+    reply = (RECORDED / "jsoc_five_records.json").read_bytes()
+    serve(monkeypatch, reply.replace(b"-0.361955", b"MISSING"))
+    with pytest.raises(JsocError, match="unexpected reply from JSOC"):
+        closest_record(datetime(2026, 12, 11))
+
+
 def test_image_is_downloaded_once(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:

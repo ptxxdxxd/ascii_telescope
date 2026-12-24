@@ -5,10 +5,14 @@
 # pyright: reportUnknownArgumentType=false, reportAttributeAccessIssue=false
 
 import json
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from io import BytesIO
 from pathlib import Path
+
+# A JSON value can be anything until it has been checked.
+from typing import Any
 from urllib.parse import urlencode
 
 import numpy as np
@@ -86,6 +90,15 @@ def _query(record_set: str) -> list[ContinuumRecord]:
         listing = json.loads(reply)
     except ValueError as error:
         raise JsocError(f"JSOC did not answer with JSON: {reply[:80]!r}") from error
+    try:
+        return _parse_listing(listing, record_set)
+    except (KeyError, IndexError, TypeError, ValueError) as error:
+        raise JsocError(f"unexpected reply from JSOC: {reply[:200]!r}") from error
+
+
+def _parse_listing(
+    listing: Mapping[str, Any], record_set: str
+) -> list[ContinuumRecord]:
     if listing["status"] != 0:
         raise JsocError(f"JSOC rejected {record_set}: {listing['error']}")
     if listing["count"] == 0:
