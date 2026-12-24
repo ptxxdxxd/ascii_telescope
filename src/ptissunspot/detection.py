@@ -6,6 +6,7 @@ from dataclasses import dataclass
 import numpy as np
 from numpy.typing import NDArray
 
+from ptissunspot.errors import PtissunspotError
 from ptissunspot.geometry import DiskGeometry, Floats
 
 # Fractions of the quiet Sun's brightness at the same distance from the limb.
@@ -25,6 +26,10 @@ MIN_SPOT_AREA_MSH = 3.0
 # along the equator, so the reach in longitude is longer.
 LINK_LATITUDE_DEG = 4.0
 LINK_LONGITUDE_DEG = 7.0
+
+
+class BlankImageError(PtissunspotError):
+    pass
 
 
 @dataclass(frozen=True)
@@ -67,7 +72,7 @@ def flatten_limb_darkening(image: Floats, geometry: DiskGeometry) -> Floats:
     mu = geometry.cos_heliocentric_angle(columns, rows)
     usable = (mu > MIN_MU) & np.isfinite(image)
     if not usable.any():
-        raise ValueError("image has no usable pixels on the solar disk")
+        raise BlankImageError("image has no usable pixels on the solar disk")
 
     # The median of each ring ignores spots, which cover a small part of it.
     edges = np.linspace(MIN_MU, 1.0, 51)

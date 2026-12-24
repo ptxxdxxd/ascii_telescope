@@ -4,7 +4,12 @@ import numpy as np
 import pytest
 
 from ptissunspot.detection import SunspotGroup
-from ptissunspot.rotation import CARRINGTON_DEG_PER_DAY, fit_rotation, track_groups
+from ptissunspot.rotation import (
+    CARRINGTON_DEG_PER_DAY,
+    TooFewTracksError,
+    fit_rotation,
+    track_groups,
+)
 
 START = datetime(2026, 11, 1)
 EQUATOR_RATE = 14.52
@@ -90,5 +95,7 @@ def test_new_group_at_the_same_place_a_week_later_is_a_new_track() -> None:
 
 def test_too_few_tracks_to_fit_is_an_error() -> None:
     tracks = track_groups(rotating_sun([10.0, 20.0], days=8))
-    with pytest.raises(ValueError, match="needs at least 3 tracked groups, got 2"):
+    with pytest.raises(
+        TooFewTracksError, match="needs at least 3 tracked groups, got 2"
+    ):
         fit_rotation(tracks)

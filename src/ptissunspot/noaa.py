@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from datetime import date
 
 from ptissunspot.download import fetch
+from ptissunspot.errors import PtissunspotError
 
 REGIONS_URL = "https://services.swpc.noaa.gov/json/solar_regions.json"
 
@@ -13,7 +14,7 @@ REGIONS_URL = "https://services.swpc.noaa.gov/json/solar_regions.json"
 LOCATION = re.compile(r"([NS])(\d\d)([EW])(\d\d|0\*)")
 
 
-class NoaaError(Exception):
+class NoaaError(PtissunspotError):
     pass
 
 

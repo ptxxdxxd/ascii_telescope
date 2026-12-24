@@ -7,6 +7,7 @@ from datetime import datetime
 import numpy as np
 
 from ptissunspot.detection import SunspotGroup
+from ptissunspot.errors import PtissunspotError
 
 # The Carrington frame turns once in 25.38 days against the stars. A group's
 # drift in Carrington longitude, added to this, is its sidereal rate, with no
@@ -25,6 +26,10 @@ MAX_GAP_DAYS = 3.0
 
 # A shorter track measures the group's growth more than the Sun's rotation.
 MIN_TRACK_DAYS = 3.0
+
+
+class TooFewTracksError(PtissunspotError):
+    pass
 
 
 @dataclass
@@ -92,7 +97,7 @@ def track_groups(
 def fit_rotation(tracks: Sequence[Track]) -> RotationLaw:
     """Least-squares rotation law, with one-sigma errors from the scatter."""
     if len(tracks) < 3:
-        raise ValueError(
+        raise TooFewTracksError(
             f"a rotation law needs at least 3 tracked groups, got {len(tracks)}"
         )
     sin2 = np.sin(np.radians([track.latitude for track in tracks])) ** 2

@@ -7,6 +7,7 @@ from statistics import median
 import numpy as np
 
 from ptissunspot.detection import SunspotGroup
+from ptissunspot.errors import PtissunspotError
 from ptissunspot.noaa import NoaaRegion
 
 # NOAA gives whole degrees and puts a region's centre by eye. Regions span up
@@ -16,6 +17,10 @@ MAX_SEPARATION_DEG = 5.0
 # Detection stops at 75 degrees from disk centre. Scoring stops short of that
 # so a region straddling the edge isn't counted as a miss.
 MAX_SCORED_LONGITUDE_DEG = 70.0
+
+
+class NothingMatchedError(PtissunspotError):
+    pass
 
 
 @dataclass(frozen=True)
@@ -89,7 +94,7 @@ def match_regions(
 def summarize(days: Sequence[DayComparison]) -> Summary:
     matches = [match for day in days for match in day.matches]
     if not matches:
-        raise ValueError("no NOAA region was matched, so there is nothing to compare")
+        raise NothingMatchedError("no NOAA region was matched in this period")
     return Summary(
         regions=len(matches) + sum(len(day.missed) for day in days),
         matched=len(matches),

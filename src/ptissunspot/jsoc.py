@@ -15,6 +15,7 @@ import numpy as np
 from astropy.io import fits
 
 from ptissunspot.download import fetch
+from ptissunspot.errors import PtissunspotError
 from ptissunspot.geometry import DiskGeometry, Floats
 
 # JSOC's https endpoint only speaks TLS 1.0, which current clients refuse.
@@ -25,7 +26,11 @@ TIME_FORMAT = "%Y.%m.%d_%H:%M:%S_TAI"
 SEARCH_WINDOW = timedelta(hours=3)
 
 
-class JsocError(Exception):
+class JsocError(PtissunspotError):
+    pass
+
+
+class NoImageError(JsocError):
     pass
 
 
@@ -44,7 +49,7 @@ def closest_record(when: datetime) -> ContinuumRecord:
     end = (when + SEARCH_WINDOW).strftime(TIME_FORMAT)
     records = _query(f"{SERIES}[{start}-{end}][? QUALITY=0 ?]")
     if not records:
-        raise JsocError(
+        raise NoImageError(
             f"no usable HMI image within 3 hours of {when:%Y-%m-%d %H:%M} TAI"
         )
     return min(records, key=lambda record: abs(record.observed - when))

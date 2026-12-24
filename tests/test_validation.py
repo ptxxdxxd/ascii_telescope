@@ -4,7 +4,7 @@ import pytest
 
 from ptissunspot.detection import SunspotGroup
 from ptissunspot.noaa import NoaaRegion
-from ptissunspot.validation import match_regions, summarize
+from ptissunspot.validation import NothingMatchedError, match_regions, summarize
 
 DAY = date(2026, 12, 10)
 
@@ -69,5 +69,5 @@ def test_summary_of_two_days() -> None:
 
 
 def test_summary_without_any_match_is_an_error() -> None:
-    with pytest.raises(ValueError, match="no NOAA region was matched"):
+    with pytest.raises(NothingMatchedError, match="no NOAA region was matched"):
         summarize([match_regions([], [region(1, 10, 10)])])

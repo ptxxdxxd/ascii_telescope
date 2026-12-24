@@ -5,13 +5,15 @@ import urllib.error
 import urllib.request
 from importlib.metadata import version
 
+from ptissunspot.errors import PtissunspotError
+
 TIMEOUT_S = 60
 RETRY_DELAYS_S = (1.0, 4.0)
 
 log = logging.getLogger(__name__)
 
 
-class DownloadError(Exception):
+class DownloadError(PtissunspotError):
     pass
 
 

@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from synthetic_sun import PlantedSpot, full_disk_geometry, render_sun
 
-from ptissunspot.detection import find_groups
+from ptissunspot.detection import BlankImageError, find_groups
 
 
 def test_spot_is_measured_where_it_was_planted() -> None:
@@ -68,5 +68,5 @@ def test_missing_pixels_are_not_spots() -> None:
 
 def test_blank_frame_is_rejected() -> None:
     geometry = full_disk_geometry()
-    with pytest.raises(ValueError, match="no usable pixels on the solar disk"):
+    with pytest.raises(BlankImageError, match="no usable pixels on the solar disk"):
         find_groups(np.full((1024, 1024), np.nan), geometry)
