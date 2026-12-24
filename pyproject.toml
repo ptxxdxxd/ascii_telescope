@@ -9,7 +9,9 @@ authors = [{ name = "PTisDEV" }]
 # numpy 2.5 and sunpy 8, which the measurement code and its tests use,
 # both require 3.12.
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "numpy>=2.5.5",
+]
 
 [project.scripts]
 ptissunspot = "ptissunspot.cli:main"
@@ -20,9 +22,11 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "astropy>=8.0.3",
     "pyright[nodejs]>=1.1.414",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
+    "sunpy>=8.0.2",
 ]
 
 [tool.ruff.lint]
