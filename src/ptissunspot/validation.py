@@ -58,7 +58,6 @@ def match_regions(
         (
             Match(region, group, _separation_deg(region, group))
             for region in regions
-            if abs(region.longitude) <= MAX_SCORED_LONGITUDE_DEG
             for group in groups
         ),
         key=lambda pair: pair.separation_deg,
@@ -75,20 +74,25 @@ def match_regions(
     matched_regions = [match.region for match in matches]
     matched_groups = [match.group for match in matches]
     return DayComparison(
-        matches=sorted(matches, key=lambda match: match.region.number),
+        matches=sorted(
+            (match for match in matches if _is_scored(match.region)),
+            key=lambda match: match.region.number,
+        ),
         missed=[
             region
             for region in regions
-            if region not in matched_regions
-            and abs(region.longitude) <= MAX_SCORED_LONGITUDE_DEG
+            if region not in matched_regions and _is_scored(region)
         ],
         unlisted=[
             group
             for group in groups
-            if group not in matched_groups
-            and abs(group.longitude) <= MAX_SCORED_LONGITUDE_DEG
+            if group not in matched_groups and _is_scored(group)
         ],
     )
+
+
+def _is_scored(place: NoaaRegion | SunspotGroup) -> bool:
+    return abs(place.longitude) <= MAX_SCORED_LONGITUDE_DEG
 
 
 def summarize(days: Sequence[DayComparison]) -> Summary:

@@ -4,7 +4,12 @@ import pytest
 
 from ptissunspot.detection import SunspotGroup
 from ptissunspot.noaa import NoaaRegion
-from ptissunspot.validation import NothingMatchedError, match_regions, summarize
+from ptissunspot.validation import (
+    DayComparison,
+    NothingMatchedError,
+    match_regions,
+    summarize,
+)
 
 DAY = date(2026, 12, 10)
 
@@ -49,6 +54,12 @@ def test_near_limb_regions_and_groups_are_not_scored() -> None:
     day = match_regions([group(10, 74)], [region(1, -10, 74)])
     assert day.missed == []
     assert day.unlisted == []
+
+
+def test_group_inside_the_cutoff_whose_region_is_outside_is_not_unlisted() -> None:
+    # 11 December 2026: NOAA had 4590 at W74 and we measured it at W69.7.
+    day = match_regions([group(16.8, 69.7)], [region(4590, 16, 74)])
+    assert day == DayComparison(matches=[], missed=[], unlisted=[])
 
 
 def test_summary_of_two_days() -> None:
