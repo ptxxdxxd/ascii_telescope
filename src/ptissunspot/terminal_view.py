@@ -17,9 +17,13 @@ CELL_ASPECT = 2
 # keeps single granules from flickering through.
 SAMPLES_PER_DOT = 8
 
-# Half the width of a close-up in solar radii: about 14 degrees across at
-# disk centre, enough for all but the longest groups.
-CLOSE_UP_RADII = 0.12
+# A close-up spans at least this many degrees at disk centre, so that small
+# spots aren't blown up into a few huge squares.
+MIN_CLOSE_UP_DEG = 14.0
+
+# The view is centred on the group's centre of area, which can be well away
+# from the middle of a lopsided group.
+CLOSE_UP_MARGIN = 1.4
 
 RESET = "\x1b[0m"
 
@@ -65,7 +69,8 @@ def draw_group(
     west, north = geometry.pixel_to_sky(
         *geometry.heliographic_to_pixel(group.latitude, group.longitude)
     )
-    half_width = CLOSE_UP_RADII * _solar_radius(geometry)
+    span = np.radians(max(group.extent_deg * CLOSE_UP_MARGIN, MIN_CLOSE_UP_DEG))
+    half_width = float(span / 2) * _solar_radius(geometry)
     dots = _sample(
         image, geometry, (float(west), float(north)), half_width, columns, rows
     )

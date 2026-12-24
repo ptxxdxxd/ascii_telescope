@@ -21,6 +21,7 @@ def group_at(latitude: float, longitude: float, carrington: float) -> SunspotGro
         latitude=latitude,
         longitude=longitude,
         carrington_longitude=carrington % 360,
+        extent_deg=5.0,
         area_msh=200.0,
         umbra_area_msh=30.0,
         spot_count=3,

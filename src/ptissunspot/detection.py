@@ -38,6 +38,7 @@ class SunspotGroup:
     latitude: float
     longitude: float
     carrington_longitude: float
+    extent_deg: float
     area_msh: float
     umbra_area_msh: float
     spot_count: int
@@ -47,6 +48,8 @@ class SunspotGroup:
 class _Spot:
     latitude: float
     longitude: float
+    east_edge: float
+    west_edge: float
     area_msh: float
     umbra_area_msh: float
 
@@ -128,6 +131,8 @@ def _measure_spot(
     return _Spot(
         latitude=float(np.average(latitude, weights=area)),
         longitude=float(np.average(longitude, weights=area)),
+        east_edge=float(longitude.min()),
+        west_edge=float(longitude.max()),
         area_msh=float(area.sum()),
         umbra_area_msh=float(area[in_umbra].sum()),
     )
@@ -163,6 +168,8 @@ def _combine(spots: list[_Spot], geometry: DiskGeometry) -> SunspotGroup:
         latitude=float(np.average([spot.latitude for spot in spots], weights=area)),
         longitude=longitude,
         carrington_longitude=(geometry.crln_obs_deg + longitude) % 360,
+        extent_deg=max(spot.west_edge for spot in spots)
+        - min(spot.east_edge for spot in spots),
         area_msh=float(area.sum()),
         umbra_area_msh=sum(spot.umbra_area_msh for spot in spots),
         spot_count=len(spots),

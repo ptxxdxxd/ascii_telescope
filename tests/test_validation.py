@@ -15,7 +15,7 @@ DAY = date(2026, 12, 10)
 
 
 def group(latitude: float, longitude: float, area: float = 100.0) -> SunspotGroup:
-    return SunspotGroup(latitude, longitude, 0.0, area, 10.0, 3)
+    return SunspotGroup(latitude, longitude, 0.0, 5.0, area, 10.0, 3)
 
 
 def region(number: int, latitude: int, longitude: int, area: int = 100) -> NoaaRegion:

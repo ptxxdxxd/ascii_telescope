@@ -45,6 +45,8 @@ def test_leader_and_follower_form_one_group_with_two_spots() -> None:
     assert group.area_msh == pytest.approx(
         leader.area_msh + follower.area_msh, rel=0.05
     )
+    # From the follower's eastern edge to the leader's western edge.
+    assert group.extent_deg == pytest.approx(21.55 - 12.96, abs=0.3)
     # The centre is weighted by area, so it sits nearer the leader.
     assert 17.0 < group.longitude < 20.0
 

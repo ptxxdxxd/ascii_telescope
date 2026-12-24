@@ -52,6 +52,18 @@ def test_colour_lines_reset_the_terminal() -> None:
     assert "\N{UPPER HALF BLOCK}" in lines[6]
 
 
+def test_close_up_is_wide_enough_for_a_long_group() -> None:
+    # The first version had a fixed width that cut the ends off region 12192.
+    ends = [PlantedSpot(5.0, longitude, 1.5, 1.4) for longitude in (-12, -6, 0, 6, 12)]
+    image = render_sun(GEOMETRY, ends)
+    (group,) = find_groups(image, GEOMETRY)
+
+    lines = draw_group(image, GEOMETRY, group, 80, 24, colour=False)
+
+    middle = "".join(lines[len(lines) // 2])
+    assert len(re.findall(r"[ .:]+", middle)) == 5
+
+
 def test_group_close_up_shows_a_dark_umbra_in_the_middle() -> None:
     image = render_sun(GEOMETRY, [PlantedSpot(10.0, 20.0, 3.0, 1.5)])
     (group,) = find_groups(image, GEOMETRY)

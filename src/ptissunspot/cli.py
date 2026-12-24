@@ -211,11 +211,12 @@ def _group_table(observed: datetime, groups: Sequence[SunspotGroup]) -> list[str
         return [title]
     return [
         title,
-        " #  position  Carrington  area (msh)  umbra  spots",
+        " #  position  Carrington  extent  area (msh)  umbra  spots",
         *(
             f"{number:2}  {_position(group.latitude, group.longitude):8}"
-            f"  {group.carrington_longitude:10.1f}  {group.area_msh:10.0f}"
-            f"  {group.umbra_area_msh:5.0f}  {group.spot_count:5}"
+            f"  {group.carrington_longitude:10.1f}  {group.extent_deg:6.1f}"
+            f"  {group.area_msh:10.0f}  {group.umbra_area_msh:5.0f}"
+            f"  {group.spot_count:5}"
             for number, group in enumerate(groups, start=1)
         ),
     ]
