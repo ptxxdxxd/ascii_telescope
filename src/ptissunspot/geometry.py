@@ -85,9 +85,11 @@ class DiskGeometry:
             column * np.sin(rotation) + row * np.cos(rotation),
         )
 
-    def sky_to_pixel(self, west: Floats, north: Floats) -> tuple[Floats, Floats]:
+    def sky_to_pixel(self, west: ArrayLike, north: ArrayLike) -> tuple[Floats, Floats]:
         scale = self.cdelt_arcsec / ARCSEC_PER_RADIAN
         rotation = np.radians(self.crota2_deg)
+        west = np.asarray(west, dtype=np.float64)
+        north = np.asarray(north, dtype=np.float64)
         column = west * np.cos(rotation) + north * np.sin(rotation)
         row = north * np.cos(rotation) - west * np.sin(rotation)
         return column / scale + self.crpix1 - 1, row / scale + self.crpix2 - 1

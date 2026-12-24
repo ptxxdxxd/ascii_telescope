@@ -63,7 +63,7 @@ def flatten_limb_darkening(image: Floats, geometry: DiskGeometry) -> Floats:
 
     NaN where the image has no data and beyond MIN_MU.
     """
-    rows, columns = np.indices(image.shape)
+    rows, columns = np.ogrid[: image.shape[0], : image.shape[1]]
     mu = geometry.cos_heliocentric_angle(columns, rows)
     usable = (mu > MIN_MU) & np.isfinite(image)
     if not usable.any():
