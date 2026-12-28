@@ -14,6 +14,10 @@ dependencies = [
     "numpy>=2.5.5",
 ]
 
+[project.urls]
+Repository = "https://github.com/ptxxdxxd/ascii_telescope"
+Changelog = "https://github.com/ptxxdxxd/ascii_telescope/blob/main/CHANGELOG.md"
+
 [project.scripts]
 ptissunspot = "ptissunspot.cli:main"
 
