@@ -1,6 +1,6 @@
 # PTisSUNSPOT
 
-[![CI](https://github.com/ptxxdxxd/PTisSUNSPOT/actions/workflows/ci.yml/badge.svg)](https://github.com/ptxxdxxd/PTisSUNSPOT/actions/workflows/ci.yml)
+[![CI](https://github.com/ptxxdxxd/ascii_telescope/actions/workflows/ci.yml/badge.svg)](https://github.com/ptxxdxxd/ascii_telescope/actions/workflows/ci.yml)
 
 Finds sunspots in images from NASA's Solar Dynamics Observatory, measures where they are and how big they are, and checks the answers against NOAA's daily sunspot list.
 
@@ -13,7 +13,7 @@ This is the command's own output, in a terminal 110 columns wide: region 12192 o
 Needs [uv](https://docs.astral.sh/uv/) and Python 3.12 or newer.
 
 ```
-uv tool install git+https://github.com/ptxxdxxd/PTisSUNSPOT
+uv tool install git+https://github.com/ptxxdxxd/ascii_telescope
 ```
 
 ## Use
@@ -92,6 +92,8 @@ A second run, 22 June to 18 December 2026, gives A = 14.64 +/- 0.08 and B = -3.6
 ## Development
 
 ```
+git clone https://github.com/ptxxdxxd/ascii_telescope
+cd ascii_telescope
 uv sync --locked
 uv run ruff format --check
 uv run ruff check
